@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-123321-D9F3-DesaiNearFullTwoCycleOscillation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Choose two independent uniform $k$-cycles in $S_n$, let $A,B$ be their supports, and set $M=|A\\cap B|$. The overlap has probability\n$$\n\\Pr(M=m)=\\frac{\\binom{k}{m}\\binom{n-k}{k-m}}{\\binom{n}{k}}\n\\qquad (0\\le m\\le k).\n$$\nWriting $a=k-m$, define for $m\\ge2$\n$$\nC(k,m)=m(m-1)+\\frac{2a(a-1)(m-1)}{m+1}\n                 +\\frac{2a(m+k)(m-1)}{m}.\n$$\nThe scaled parity correction from Proposition 17.2 is\n$$\nT(n,k)=n(n-1)\\operatorname{Osc}_k(n)\n      =\\sum_{m=2}^{k}\\Pr(M=m)(-1)^m\\frac{C(k,m)}{(m-1)(m+2)}.\n$$\n\nIn the near-full range, does $T(n,k)$ have the same threshold as the unweighted overlap kernel $\\kappa(1)=\\mathbb E[(-1)^M]$ in the following sense? For every integer sequence $k=k(n)$ with $2\\le k(n)\\le n\\le 2k(n)$ eventually, set $c(n)=n-k(n)$. As $n\\to\\infty$, do both statements hold?\n\n1. For each finite real $\\lambda\\ge0$, if $c(n)^2/n\\to\\lambda$, then $(-1)^nT(n,k(n))\\to e^{-2\\lambda}$.\n2. If $c(n)^2/n\\to+\\infty$, then $T(n,k(n))\\to0$.",
+          "title": "Parity threshold for products of two near-full cycles (Desai, Question 17.4)",
+          "value": "The limits give the size of the parity-dependent correction to the probability that two marked points lie in the same cycle of the product. The first gives its profile on the $n-k\\asymp\\sqrt n$ scale, including the full-cycle endpoint at $\\lambda=0$. The second gives decay of the scaled correction above that window through $n=2k$."
+        },
+        "zh": {
+          "statement": "在 $S_n$ 中独立均匀选取两个 $k$-轮换，记其支集为 $A,B$，令 $M=|A\\cap B|$。交集大小的分布为\n$$\n\\Pr(M=m)=\\frac{\\binom{k}{m}\\binom{n-k}{k-m}}{\\binom{n}{k}}\n\\qquad (0\\le m\\le k).\n$$\n记 $a=k-m$，对 $m\\ge2$ 定义\n$$\nC(k,m)=m(m-1)+\\frac{2a(a-1)(m-1)}{m+1}\n                 +\\frac{2a(m+k)(m-1)}{m}.\n$$\n命题 17.2 中缩放后的奇偶修正项为\n$$\nT(n,k)=n(n-1)\\operatorname{Osc}_k(n)\n      =\\sum_{m=2}^{k}\\Pr(M=m)(-1)^m\\frac{C(k,m)}{(m-1)(m+2)}.\n$$\n\n在近满长区间内，$T(n,k)$ 是否在如下意义下与未加权的重叠核 $\\kappa(1)=\\mathbb E[(-1)^M]$ 具有相同阈值？任取整数序列 $k=k(n)$，使得对充分大的 $n$ 有 $2\\le k(n)\\le n\\le2k(n)$，并令 $c(n)=n-k(n)$。当 $n\\to\\infty$ 时，以下两条是否均成立？\n\n1. 对每个有限实数 $\\lambda\\ge0$，若 $c(n)^2/n\\to\\lambda$，则 $(-1)^nT(n,k(n))\\to e^{-2\\lambda}$。\n2. 若 $c(n)^2/n\\to+\\infty$，则 $T(n,k(n))\\to0$。",
+          "title": "两个近满长轮换乘积的奇偶阈值（Desai 问题 17.4）",
+          "value": "这两个极限刻画了乘积中两标记点同属一个轮换的概率所含奇偶修正项的大小。第一条给出 $n-k\\asymp\\sqrt n$ 尺度内的极限曲线，并涵盖 $\\lambda=0$ 时的满长端点。第二条给出超过该尺度后直至 $n=2k$ 时缩放修正项的衰减。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aryan Desai"
+        ],
+        "locator": "arXiv:2612.04448v1, §17, Question 17.4 (printed and PDF p. 34), in the near-full range of Remark 1.11 (p. 7). The weighted quantity is from Proposition 17.2 (p. 33).",
+        "path": "README.md",
+        "prior_credit": "Desai posed Question 17.4, proved the critical-window limit of the unweighted kernel in Theorem 1.10, and gave exact formulas at k = n − 1 in Theorem 17.3. TrureTuring (The Omega Institute) registered and proved the two limits in this near-full formulation in DesaiOscillationThreshold.critical_limit and DesaiOscillationThreshold.supercritical_limit.",
+        "revision": "ae8930d2d090493f54077107cc13a6f468d9c348",
+        "sha256": "e41d4b6b5eb61a5c1e0ef23840245d09edb9e6afe0bd40026e41981740a84677"
+      },
+      "state": "preparing",
+      "target_digest": "d8df02ae570f2b675a64f24920cba0c4a92cc0c7f499dc14d4e589d766cf0ff7"
+    }
+  }
 }
