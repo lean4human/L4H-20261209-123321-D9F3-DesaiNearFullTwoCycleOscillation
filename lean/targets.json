@@ -24,6 +24,30 @@
           "value": "这两个极限刻画了乘积中两标记点同属一个轮换的概率所含奇偶修正项的大小。第一条给出 $n-k\\asymp\\sqrt n$ 尺度内的极限曲线，并涵盖 $\\lambda=0$ 时的满长端点。第二条给出超过该尺度后直至 $n=2k$ 时缩放修正项的衰减。"
         }
       },
+      "review": {
+        "boundary_cases": "The terms at m = 0 and m = 1 are zero, and infeasible overlaps below 2k − n have zero mass. At k = n ≥ 2 the sole overlap gives T(n,n) = (−1)^n n/(n+2) and c^2/n = 0. The midpoint n = 2k is included, with c^2/n = n/4. Desai’s Theorem 17.3 gives exact same-cycle parity formulas at k = n − 1.",
+        "correspondence": {
+          "conclusion": "The left conjunct sends (−1)^n T(n,k(n)) to exp(−2λ) under the finite-scale premise. The right conjunct sends T(n,k(n)) to zero under the divergent-scale premise.",
+          "correspondence": "The four Lean definitions preserve the overlap mass, rational coefficient, signed and truncated expectation, and deficit scale. In wishpool_target_prop one eventual hypothesis feeds both Tendsto implications. The first uses the full-cycle sign and the real neighborhood of Real.exp (−2λ). The second uses the real neighborhood of zero for the scaled expectation.",
+          "definitions": "desaiOverlapProbability is the hypergeometric law of the support intersection M. desaiParityCoefficient uses all three summands of C(k,m) with a = k − m. desaiScaledOscillation sums the probability times (−1)^m times C(k,m)/((m−1)(m+2)) with the cutoff m ≥ 2. desaiDeficitScale is c(n)^2/n with c(n) = n − k(n).",
+          "hypotheses": "Two independent uniform cycles have a common length. The target quantifies over k : ℕ → ℕ, with 2 ≤ k(n) ≤ n ≤ 2k(n) eventually atTop. The critical premise gives a finite real λ ≥ 0 and convergence of the deficit scale to λ. The supercritical premise gives convergence of that scale to positive infinity.",
+          "reviewer": "site-review-jqukpz1xblkSWrFPrtyC1BbYJDc_G7grdTOHd_pNkiY",
+          "scope": "The frozen registration treats two independent equal-length uniform cycles in S_n, the same-cycle probability for two marked points, and the near-full range c(n) ≤ n/2 eventually. The two asserted limits are the dossier’s formulation of Question 17.4.",
+          "source_statement": "Question 17.4 of Desai (arXiv:2612.04448v1, §17, printed and PDF p. 34) asks whether Osc_k(n) obeys the same threshold as κ(1). The frozen README states the fixed dossier’s two near-full limiting obligations for the scaled correction T(n,k)."
+        },
+        "dependencies": "Theorem 1.9 (p. 7) supplies the overlap law and the conditional parity coefficient. Proposition 17.2 (p. 33) supplies the weight, sign, denominator, and overlap cutoff. Theorem 1.10 and Remark 1.11 (p. 7) give the unweighted comparison and near-full range. Question 17.4 (p. 34) supplies the weighted question, and the fixed dossier specifies both near-full limiting obligations.",
+        "domains": "n, k(n), and the summation index m are natural numbers. The sum runs through k(n) and the denominator factors m−1 and m+2 are positive on its branch m ≥ 2. The eventual inequalities give n ≥ 2, k(n) ≤ n, and a positive binomial denominator. The natural subtractions agree with the ordinary nonnegative deficits where used. The masses, weights, scale, and limits are real.",
+        "evidence": {
+          "audit_sha256": "2faa5cf8dd373033a3c9b9d76c9bb32ddbc770e71f85f75269df4f345ecca99c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a59f416b6a6b8fd332142f36bf45de6541ab84e22faf237f1e1cb97f0292291d"
+        },
+        "nonvacuity": "For any finite λ ≥ 0, k(n) = n − floor(√(λ n)) is eventually admissible and has scale tending to λ, including k(n) = n when λ = 0. The sequence k(n) = ceil(n/2) is eventually admissible, hits the midpoint on even n, and has scale tending to positive infinity.",
+        "preparer": "site-publication-ae8930d2d090493f54077107cc13a6f468d9c348",
+        "reviewer": "site-review-jqukpz1xblkSWrFPrtyC1BbYJDc_G7grdTOHd_pNkiY",
+        "source_sha256": "e41d4b6b5eb61a5c1e0ef23840245d09edb9e6afe0bd40026e41981740a84677",
+        "target_digest": "d8df02ae570f2b675a64f24920cba0c4a92cc0c7f499dc14d4e589d766cf0ff7"
+      },
       "source": {
         "authors": [
           "Aryan Desai"
@@ -34,7 +58,7 @@
         "revision": "ae8930d2d090493f54077107cc13a6f468d9c348",
         "sha256": "e41d4b6b5eb61a5c1e0ef23840245d09edb9e6afe0bd40026e41981740a84677"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d8df02ae570f2b675a64f24920cba0c4a92cc0c7f499dc14d4e589d766cf0ff7"
     }
   }
