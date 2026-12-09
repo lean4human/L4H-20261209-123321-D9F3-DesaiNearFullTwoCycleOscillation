@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For m below 2k − n the second binomial coefficient vanishes. At k = n only m = n has positive mass. The eventual bounds ensure n choose k is positive.",
+      "clause": "overlap-law",
+      "conclusion": "Conditional on the first support, the numerator counts choices of m elements from that support and k − m from its complement. The denominator counts all choices of the second support.",
+      "definitions": "Theorem 1.9 on page 7 uses the hypergeometric mass for M = |A ∩ B|. Lean casts each binomial coefficient to ℝ before multiplication and division.",
+      "dependencies": "Proposition 17.2 averages over the mass in Theorem 1.9. The frozen sum calls this definition once per eligible overlap and preserves the two combinatorial factors.",
+      "hypotheses": "The factors are independent uniform k-cycles in S_n. Their supports are independent uniform k-subsets because each support has the same number of cyclic orders.",
+      "nonvacuity": "For n = 4 and k = 2, the masses at m = 0, 1, and 2 are 1/6, 4/6, and 1/6, so the formula includes several possible overlaps.",
+      "quantifiers": "The overlap mass is the same expression for every admissible n, k, and integer overlap size m from zero through k.",
+      "scope_and_credit": "Desai defines the common support setting in §1.5 and uses this law in Theorem 1.9. The frozen definition makes the mass explicit for equal lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a = 0 both terms involving a vanish and C(k,k) = k(k−1). At a = 1 the middle term vanishes and the third still contributes.",
+      "clause": "rational-weight",
+      "conclusion": "With x = m and a = k − m, Lean preserves x(x−1), the factor 2a(a−1)(x−1)/(x+1), and the factor 2a(x+k)(x−1)/x.",
+      "definitions": "The three summands are the coefficients of P₂(m) in the three terms of Ξ(k,m) in Theorem 1.9. Proposition 17.2 displays their sum as C(k,m).",
+      "dependencies": "The coefficient is taken from Theorem 1.9 on page 7 and Proposition 17.2 on page 33, then divided by the parity denominator in the scaled oscillation.",
+      "hypotheses": "The summation bounds give m ≤ k, hence the natural subtraction k − m agrees with the integer difference. The cutoff m ≥ 2 ensures m and m + 1 are positive.",
+      "nonvacuity": "At k = m = 2 the coefficient is 2. When k = 3 and m = 2 the third summand is present, exercising the dependence on k − m.",
+      "quantifiers": "The coefficient is used for each overlap m with 2 ≤ m ≤ k, with the same formula for all admissible k.",
+      "scope_and_credit": "Desai supplies the coefficient in Proposition 17.2. The frozen target uses it for the pair of marked points in the equal-length two-factor setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The terms at m = 0 and m = 1 are zero by the explicit branch. At k = n ≥ 2 the single surviving term gives (−1)^n n/(n+2).",
+      "clause": "scaled-signed-expectation",
+      "conclusion": "The Lean sum equals the signed expectation of Proposition 17.2 after the stated rescaling. That proposition subtracts Osc_k(n) from the smooth part of g_k(n).",
+      "definitions": "The frozen T divides the coefficient by (m−1)(m+2) and weights it by the overlap mass and (−1)^m. The factor n(n−1) cancels the prefactor in Osc_k(n).",
+      "dependencies": "The definition combines the hypergeometric mass of Theorem 1.9 with the sign, rational denominator, and indicator of Proposition 17.2 on page 33.",
+      "hypotheses": "The support size is at most k and each used overlap is at least two. In that branch both factors of the denominator are positive.",
+      "nonvacuity": "The full-cycle value is nonzero for every n ≥ 2 and has the sign (−1)^n. This agrees with the normalization used in the limit statement.",
+      "quantifiers": "For each admissible pair n and k, the sum runs over all natural overlaps through k, with the weighting branch enabled exactly when m ≥ 2.",
+      "scope_and_credit": "Proposition 17.2 defines the oscillatory term. The archival near-full formulation compares it with the unweighted κ(1) on the full-cycle scale.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included by non-strict inequalities. The choice k(n) = ceil(n/2) reaches the exact midpoint along the even indices.",
+      "clause": "eventual-near-full-range",
+      "conclusion": "The implication has both limiting conclusions under this predicate. Values of k at finitely many small n do not affect either atTop limit.",
+      "definitions": "The same eventual predicate encodes the lower length bound, inclusion of the support in [n], and the midpoint inequality n ≤ 2k(n).",
+      "dependencies": "Question 17.4 on page 34 leaves the sequence range implicit. Remark 1.11 on page 7 and the fixed dossier supply the stated near-full scope.",
+      "hypotheses": "All three inequalities hold together for sufficiently large n, as stated under Definitions and assumptions in the frozen README.",
+      "nonvacuity": "The full-length choice k(n) = n meets the predicate for n ≥ 2. The midpoint sequence k(n) = ceil(n/2) meets it for all sufficiently large n.",
+      "quantifiers": "A universal quantifier ranges over natural-valued sequences k on natural indices n. The hypothesis is eventual with respect to atTop on ℕ.",
+      "scope_and_credit": "The frozen registration formalizes the near-full reading of Desai’s question recorded in TrureTuring issue 40604, with equal lengths and c ≤ n/2 eventually.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = n the scale is zero. At n = 2k with n ≥ 2 the scale is n/4. The natural index zero lies outside the eventual range.",
+      "clause": "deficit-scale",
+      "conclusion": "The scale is c(n)^2/n at every sufficiently large index, so its topology limits encode the two cases in the frozen README.",
+      "definitions": "Lean forms the natural difference n − k, casts the result to ℝ, squares it, and divides by the real value of n, in the order of the source formula.",
+      "dependencies": "Theorem 1.10 on page 7 writes c = n − k and uses c²/n. Remark 1.11 uses the deficit to identify the interval up to the midpoint.",
+      "hypotheses": "Eventually k(n) ≤ n, so the natural difference is the ordinary nonnegative deficit. Eventually n ≥ 2, hence the real divisor is strictly positive.",
+      "nonvacuity": "Taking k(n) = n gives a sequence with zero scale. Taking k(n) = ceil(n/2) makes the scale diverge to positive infinity.",
+      "quantifiers": "For each sequence in the eventual near-full range the target uses the same natural-indexed real scale in the finite and infinite hypotheses.",
+      "scope_and_credit": "The deficit variable comes from Desai’s unweighted comparison, and the dossier uses it to state the two weighted limits for the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The λ = 0 case includes both the full-cycle sequence and deficits smaller than √n. At full length the sign removal gives n/(n+2) tending to one.",
+      "clause": "critical-limit",
+      "conclusion": "The implication points from convergence of the scale to convergence of the signed weighted correction to Real.exp (−2λ).",
+      "definitions": "The input is c(n)^2/n. The output multiplies the scaled weighted correction T(n,k(n)) by the full-cycle sign (−1)^n.",
+      "dependencies": "Theorem 1.10 gives the unweighted kernel profile. Proposition 17.2 specifies the weighted quantity used by the new limiting assertion.",
+      "hypotheses": "The premise is Tendsto of the deficit scale from atTop to the real neighborhood filter 𝓝 λ, with λ nonnegative and finite.",
+      "nonvacuity": "For any prescribed λ ≥ 0, k(n) = n − floor(√(λ n)) is eventually admissible and makes the deficit scale tend to λ.",
+      "quantifiers": "Under the shared eventual predicate, the left conjunct ranges over every real λ ≥ 0 separately and assumes convergence of the scale to that λ.",
+      "scope_and_credit": "Desai proves the kernel profile and asks Question 17.4 about the weighted term. The dossier registers the weighted critical assertion under critical_limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The midpoint is covered, as is an odd-sized ground set with k = ceil(n/2). Fixed deficits satisfy the finite-window hypothesis instead.",
+      "clause": "supercritical-limit",
+      "conclusion": "The implication asserts that T tends to zero. The output has no extra global sign and assigns zero as its single real neighborhood limit.",
+      "definitions": "The scale is c(n)^2/n, and the dependent real quantity is the scaled weighted correction T(n,k(n)) with its summand signs retained.",
+      "dependencies": "The comparison with the supercritical region is located at Theorem 1.10 and Remark 1.11 on page 7. Proposition 17.2 supplies the weighted expectation.",
+      "hypotheses": "The second atTop in the premise is the real filter at positive infinity. The eventual near-full predicate continues to apply to the same sequence.",
+      "nonvacuity": "For k(n) = ceil(n/2), the deficit is floor(n/2) and its squared value divided by n tends to positive infinity.",
+      "quantifiers": "The right conjunct applies to every sequence under the shared eventual predicate whose deficit scale tends to positive infinity.",
+      "scope_and_credit": "Question 17.4 asks for the weighted threshold. The dossier registers the near-full decay assertion under supercritical_limit, including the midpoint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a59f416b6a6b8fd332142f36bf45de6541ab84e22faf237f1e1cb97f0292291d",
+  "repository": "lean4human/L4H-20261209-123321-D9F3-DesaiNearFullTwoCycleOscillation",
+  "reviewer_operation": "site-review-jqukpz1xblkSWrFPrtyC1BbYJDc_G7grdTOHd_pNkiY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the two equal-length support law, each rational coefficient term, the sign and overlap cutoff of the scaled expectation, the common eventual domain, the deficit scale, and both limits in the frozen README. Theorem 1.9 and Proposition 17.2 determine the definitions. Theorem 1.10 and Remark 1.11 identify the unweighted comparison and near-full range. Question 17.4 supplies the weighted question, and the fixed dossier specifies its two near-full limiting obligations. The exact k = n − 1 formula in Theorem 17.3 provides endpoint context. Both limit branches and the full-length and midpoint cases are accounted for.",
+  "source_digest": "e41d4b6b5eb61a5c1e0ef23840245d09edb9e6afe0bd40026e41981740a84677",
+  "target_id": "proposition"
+}
