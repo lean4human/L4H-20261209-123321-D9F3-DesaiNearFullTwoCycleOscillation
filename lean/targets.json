@@ -31,11 +31,11 @@
         "locator": "arXiv:2612.04448v1, §17, Question 17.4 (printed and PDF p. 34), in the near-full range of Remark 1.11 (p. 7). The weighted quantity is from Proposition 17.2 (p. 33).",
         "path": "README.md",
         "prior_credit": "Desai posed Question 17.4, proved the critical-window limit of the unweighted kernel in Theorem 1.10, and gave exact formulas at k = n − 1 in Theorem 17.3. TrureTuring (The Omega Institute) registered and proved the two limits in this near-full formulation in DesaiOscillationThreshold.critical_limit and DesaiOscillationThreshold.supercritical_limit.",
-        "revision": "ae8930d2d090493f54077107cc13a6f468d9c348",
-        "sha256": "e41d4b6b5eb61a5c1e0ef23840245d09edb9e6afe0bd40026e41981740a84677"
+        "revision": "50f6994158c499fee55cd516e67007be186233ae",
+        "sha256": "3eebfc1d018560eeab42a4d088388502216c1e969ab4423837c463fa33ce0ee7"
       },
       "state": "preparing",
-      "target_digest": "d8df02ae570f2b675a64f24920cba0c4a92cc0c7f499dc14d4e589d766cf0ff7"
+      "target_digest": "f810951ce22186e13f9db49511ffc221b5bf5160c4c142a082700d40b8bfc85d"
     }
   }
 }
