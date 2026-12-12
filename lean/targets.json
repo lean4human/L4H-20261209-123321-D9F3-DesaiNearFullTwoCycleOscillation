@@ -24,6 +24,30 @@
           "value": "这两个极限刻画了乘积中两标记点同属一个轮换的概率所含奇偶修正项的大小。第一条给出 $n-k\\asymp\\sqrt n$ 尺度内的极限曲线，并涵盖 $\\lambda=0$ 时的满长端点。第二条给出超过该尺度后直至 $n=2k$ 时缩放修正项的衰减。"
         }
       },
+      "review": {
+        "boundary_cases": "Overlap sizes zero and one contribute zero. Full cycles give the sign of the ground set size times its ratio to the ground set size plus two. The midpoint remains in the diverging-scale range.",
+        "correspondence": {
+          "conclusion": "The first implication gives the sign-normalized exponential profile at each finite nonnegative limit of the deficit scale. The second gives decay of the scaled oscillation when that scale diverges to positive infinity.",
+          "correspondence": "The bounded sum represents the expectation over the hypergeometric law. Its parity sign and rational coefficient follow Proposition 17.2. Natural subtraction agrees with the cycle deficit and the coefficient deficit wherever the bounds apply.",
+          "definitions": "Lemma 12.1 supplies the hypergeometric overlap law. Proposition 17.2 supplies the weighted signed expectation and its cutoff. Multiplying the oscillation by the ground set size times its predecessor gives the scale of the full cycle endpoint.",
+          "hypotheses": "The target ranges over natural number sequences of common cycle lengths. Eventually the length is at least two and at most the ground set size, and the ground set size is at most twice the common length.",
+          "reviewer": "site-review-Pnul1R_SuNVdVyFPqOlYIWFK0F2L_Fky6UiEi30NeAU",
+          "scope": "The two implications give the registered near-full interpretation of the external question, including full cycles and the midpoint. Desai supplies the question and comparison results, and the registered Trureturing declarations supply both weighted limits in this range.",
+          "source_statement": "Aryan Desai asks in Question 17.4 whether the oscillation has the same threshold as the overlap kernel at one. Theorem 1.10 and Remark 1.11 give the comparison scale and the range through the midpoint."
+        },
+        "dependencies": "Lemma 12.1 and Theorem 1.9 specify the finite law and the conditional count. Definition 17.1 and Proposition 17.2 specify the comparison kernel and the oscillation. Theorem 1.10 and Remark 1.11 locate the threshold.",
+        "domains": "The ground set size, cycle lengths and summation indices are natural numbers. The two statistics and limits take real values, and the filters express passage to infinity and real convergence.",
+        "evidence": {
+          "audit_sha256": "0ee8a841c1e179d311cf9fb56c772cbe90e1ecb3fe1267a382bc74736fe0b5c7",
+          "owner_pull_request": 2,
+          "proposal_sha256": "ee7a55d2c08833f5198fef09e66ae353121d2877f8b156ee4974314c57be4915"
+        },
+        "nonvacuity": "The full-cycle sequence realizes the finite limit zero. A deficit of order the square root of the ground set size realizes positive finite limits, and taking the length to be the ceiling of half the ground set size realizes divergence.",
+        "preparer": "site-publication-50f6994158c499fee55cd516e67007be186233ae",
+        "reviewer": "site-review-Pnul1R_SuNVdVyFPqOlYIWFK0F2L_Fky6UiEi30NeAU",
+        "source_sha256": "3eebfc1d018560eeab42a4d088388502216c1e969ab4423837c463fa33ce0ee7",
+        "target_digest": "f810951ce22186e13f9db49511ffc221b5bf5160c4c142a082700d40b8bfc85d"
+      },
       "source": {
         "authors": [
           "Aryan Desai"
@@ -34,7 +58,7 @@
         "revision": "50f6994158c499fee55cd516e67007be186233ae",
         "sha256": "3eebfc1d018560eeab42a4d088388502216c1e969ab4423837c463fa33ce0ee7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f810951ce22186e13f9db49511ffc221b5bf5160c4c142a082700d40b8bfc85d"
     }
   }
