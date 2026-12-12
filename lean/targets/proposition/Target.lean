@@ -31,9 +31,9 @@ noncomputable def desaiDeficitScale (n k : ℕ) : ℝ :=
 def wishpool_target_prop : Prop :=
   ∀ k : ℕ → ℕ,
     (∀ᶠ n in atTop, 2 ≤ k n ∧ k n ≤ n ∧ n ≤ 2 * k n) →
-    (∀ λ : ℝ, 0 ≤ λ →
-      Tendsto (fun n => desaiDeficitScale n (k n)) atTop (𝓝 λ) →
+    (∀ lambda : ℝ, 0 ≤ lambda →
+      Tendsto (fun n => desaiDeficitScale n (k n)) atTop (𝓝 lambda) →
       Tendsto (fun n => (-1 : ℝ) ^ n * desaiScaledOscillation n (k n))
-        atTop (𝓝 (Real.exp (-2 * λ)))) ∧
+        atTop (𝓝 (Real.exp (-2 * lambda)))) ∧
     (Tendsto (fun n => desaiDeficitScale n (k n)) atTop atTop →
       Tendsto (fun n => desaiScaledOscillation n (k n)) atTop (𝓝 0))
