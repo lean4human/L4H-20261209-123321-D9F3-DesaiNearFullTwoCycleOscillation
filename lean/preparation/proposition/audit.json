@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The outer two overlap sizes may have positive probability and remain in the probability law. A binomial coefficient outside its support vanishes.",
+      "clause": "overlap-law",
+      "conclusion": "The real-valued probability is the product of the two indicated binomial counts divided by the total number of supports.",
+      "definitions": "The supports are independent uniform sets of the given size. The overlapping elements come from one fixed support and the remaining elements from its complement.",
+      "dependencies": "Lemma 12.1 establishes the support distribution and gives this mass function explicitly. Theorem 1.9 uses the same factors.",
+      "hypotheses": "The common length is at most the ground set size. The sequential range eventually places the common length at least two.",
+      "nonvacuity": "Admissible support pairs exist, and equal supports give a possible overlap of the common length.",
+      "quantifiers": "Fix natural ground set size and common cycle length in the admissible range and let the overlap index range from zero through that length.",
+      "scope_and_credit": "Desai gives the finite overlap law in the original paper. Lean uses the law to encode the expectation directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At full overlap the two terms containing the deficit vanish, and the cutoff avoids using the overlap-zero expression.",
+      "clause": "parity-coefficient",
+      "conclusion": "The three Lean terms have the same coefficients, factors and denominators as the displayed expression in the manuscript.",
+      "definitions": "The coefficient is the sum of the three multipliers of the two-point same-cycle probability in the conditional count.",
+      "dependencies": "Theorem 1.9 gives the conditional count and Proposition 17.2 identifies the coefficient used for the parity correction.",
+      "hypotheses": "The natural difference between the common length and the overlap agrees with the ordinary difference because the sum only uses indices at most the common length.",
+      "nonvacuity": "Overlap two is admissible, for example for two full cycles on a ground set of size two.",
+      "quantifiers": "The coefficient is used for natural overlap indices from two through the common cycle length.",
+      "scope_and_credit": "Desai supplies the coefficient. The manuscript restricts use of the coefficient to the overlap sizes present in the parity sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean includes zero and one in the finite index range with zero summands. At full length only the full overlap contributes.",
+      "clause": "scaled-oscillation",
+      "conclusion": "The sign is determined by the overlap index and the weight has denominator the product of the overlap minus one and the overlap plus two.",
+      "definitions": "The statistic multiplies Desai’s oscillation by the ground set size times its predecessor. The summand uses the signed overlap mass and the rational coefficient.",
+      "dependencies": "Proposition 17.2 gives the signed expectation and subtracts the resulting oscillation from the smooth term of the probability.",
+      "hypotheses": "The admissible sizes eventually make the scaling denominator nonzero. The cutoff makes both factors in the weight denominator positive.",
+      "nonvacuity": "With full cycles the scaled value is the sign of the ground set size times the ground set size divided by that size plus two.",
+      "quantifiers": "For each admissible size and length, sum over the integer overlap indices from two through the common cycle length.",
+      "scope_and_credit": "The manuscript uses the sign of Desai’s named oscillation before the subtraction from the smooth probability. Trureturing uses this same quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds include full cycles and the midpoint. An initial finite prefix can take other natural values without affecting either limit.",
+      "clause": "eventual-range",
+      "conclusion": "The eventual range is the shared premise of the conjunction containing the two limiting implications.",
+      "definitions": "The hypotheses define the near-full range for the comparison with the unweighted kernel, whose value at one is the expectation of the overlap sign.",
+      "dependencies": "Definition 17.1 identifies the kernel. Remark 1.11 supplies the range through the midpoint for the near-full interpretation registered in the dossier.",
+      "hypotheses": "The lower bound on cycle size, support upper bound and midpoint lower bound on the cycle size hold simultaneously for all sufficiently large ground sets.",
+      "nonvacuity": "The sequence of full lengths and the sequence of rounded-up half lengths eventually obey all three inequalities.",
+      "quantifiers": "The assertion covers every sequence of common natural cycle lengths as natural ground set sizes tend to infinity.",
+      "scope_and_credit": "Desai’s question leaves the exact quantifier range implicit. The manuscript makes the dossier’s near-full interpretation explicit in both languages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite limit of zero is allowed and gives one for the signed limit, including at full cycle length.",
+      "clause": "critical-limit",
+      "conclusion": "Convergence of the scale implies convergence of the signed scaled oscillation to the exponential of minus twice the parameter.",
+      "definitions": "The scale is the squared deficit divided by the ground set size. The signed statistic multiplies the scaled oscillation by the sign of the ground set size.",
+      "dependencies": "Theorem 1.10 supplies the exponential comparison profile for the unweighted kernel. The fixed critical limit declaration supplies the corresponding weighted assertion.",
+      "hypotheses": "The finite-limit hypothesis is in addition to the shared eventual bounds. The deficit is natural subtraction and equals the ordinary deficit on that range.",
+      "nonvacuity": "Full cycle lengths realize the zero parameter. For a positive parameter a suitably rounded square root deficit realizes that finite parameter.",
+      "quantifiers": "For every admissible sequence and each finite nonnegative real parameter, assume convergence of the real deficit scale to that parameter.",
+      "scope_and_credit": "This is the finite regime of Desai’s original threshold question in the near-full interpretation. The weighted limit is credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the midpoint is allowed. Full cycle lengths give scale zero and hence fall in the finite-limit regime.",
+      "clause": "supercritical-limit",
+      "conclusion": "The scaled oscillation itself tends to zero as a real number when the scale tends to positive infinity.",
+      "definitions": "The real deficit scale is the same as in the first implication, and the oscillation is multiplied by the same quadratic size factor.",
+      "dependencies": "Remark 1.11 supplies the near-full comparison range. The registered supercritical limit declaration supplies the weighted decay through the midpoint.",
+      "hypotheses": "The shared eventual bounds still apply, including the requirement that the ground set size be at most twice the common length.",
+      "nonvacuity": "Taking the common length to be the ceiling of half the ground set size gives a deficit of order the ground set size and a diverging scale.",
+      "quantifiers": "For every admissible common length sequence, the second implication assumes divergence of the deficit scale toward positive infinity.",
+      "scope_and_credit": "This is the diverging regime of Desai’s original threshold question in the near-full interpretation. The weighted limit is credited to Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee7a55d2c08833f5198fef09e66ae353121d2877f8b156ee4974314c57be4915",
+  "repository": "lean4human/L4H-20261209-123321-D9F3-DesaiNearFullTwoCycleOscillation",
+  "reviewer_operation": "site-review-Pnul1R_SuNVdVyFPqOlYIWFK0F2L_Fky6UiEi30NeAU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen bilingual manuscript makes explicit both regimes of Aryan Desai’s Question 17.4 in the near-full range through the midpoint. It encodes the overlap law, the coefficient from the conditional count, and the signed expectation with the cutoff in Proposition 17.2. The full-cycle endpoint determines the scaling, and the quantification covers the finite nonnegative deficit scale and its divergence to positive infinity. The two weighted limits correspond to the fixed Trureturing declarations.",
+  "source_digest": "3eebfc1d018560eeab42a4d088388502216c1e969ab4423837c463fa33ce0ee7",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Choose two independent uniform $k$-cycles in $S_n$, let $A,B$ be their supports, and set $M=|A\\cap B|$. The overlap has probability\n$$\n\\Pr(M=m)=\\frac{\\binom{k}{m}\\binom{n-k}{k-m}}{\\binom{n}{k}}\n\\qquad (0\\le m\\le k).\n$$",
+      "id": "overlap-law",
+      "lean_fragment": "noncomputable def desaiOverlapProbability (n k m : ℕ) : ℝ :=\n  (Nat.choose k m : ℝ) * (Nat.choose (n - k) (k - m) : ℝ) / (Nat.choose n k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $a=k-m$, define for $m\\ge2$\n$$\nC(k,m)=m(m-1)+\\frac{2a(a-1)(m-1)}{m+1}\n                 +\\frac{2a(m+k)(m-1)}{m}.\n$$",
+      "id": "parity-coefficient",
+      "lean_fragment": "noncomputable def desaiParityCoefficient (k m : ℕ) : ℝ :=\n  let x : ℝ := m\n  let a : ℝ := (k - m : ℕ)\n  x * (x - 1) + 2 * a * (a - 1) * (x - 1) / (x + 1) +\n    2 * a * (x + (k : ℝ)) * (x - 1) / x\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The scaled parity correction from Proposition 17.2 is\n$$\nT(n,k)=n(n-1)\\operatorname{Osc}_k(n)\n      =\\sum_{m=2}^{k}\\Pr(M=m)(-1)^m\\frac{C(k,m)}{(m-1)(m+2)}.\n$$",
+      "id": "scaled-oscillation",
+      "lean_fragment": "  ∑ m ∈ Finset.range (k + 1),\n    if 2 ≤ m then\n      desaiOverlapProbability n k m * (-1 : ℝ) ^ m *\n        (desaiParityCoefficient k m / (((m : ℝ) - 1) * ((m : ℝ) + 2)))\n    else 0\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the near-full range, does $T(n,k)$ have the same threshold as the unweighted overlap kernel $\\kappa(1)=\\mathbb E[(-1)^M]$ in the following sense? For every integer sequence $k=k(n)$ with $2\\le k(n)\\le n\\le 2k(n)$ eventually, set $c(n)=n-k(n)$. As $n\\to\\infty$, do both statements hold?",
+      "id": "eventual-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ → ℕ,\n    (∀ᶠ n in atTop, 2 ≤ k n ∧ k n ≤ n ∧ n ≤ 2 * k n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For each finite real $\\lambda\\ge0$, if $c(n)^2/n\\to\\lambda$, then $(-1)^nT(n,k(n))\\to e^{-2\\lambda}$.",
+      "id": "critical-limit",
+      "lean_fragment": "    (∀ lambda : ℝ, 0 ≤ lambda →\n      Tendsto (fun n => desaiDeficitScale n (k n)) atTop (𝓝 lambda) →\n      Tendsto (fun n => (-1 : ℝ) ^ n * desaiScaledOscillation n (k n))\n        atTop (𝓝 (Real.exp (-2 * lambda)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. If $c(n)^2/n\\to+\\infty$, then $T(n,k(n))\\to0$.",
+      "id": "supercritical-limit",
+      "lean_fragment": "    (Tendsto (fun n => desaiDeficitScale n (k n)) atTop atTop →\n      Tendsto (fun n => desaiScaledOscillation n (k n)) atTop (𝓝 0))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-50f6994158c499fee55cd516e67007be186233ae",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the weighted overlap average in the near-full range. When the squared deficit divided by the ground set size has a finite limit, it asks the sign-normalized statistic to tend to the exponential of minus twice that limit. It also asks for the scaled average to vanish when the ratio tends to positive infinity.",
+      "credit": "Aryan Desai posed Question 17.4 in Separation Probabilities for Products of Two Random Cycles. He derived the weighted correction, found the critical limit of the unweighted overlap kernel, and evaluated the case where the cycle length is one less than the ground set size. Trureturing at The Omega Institute established both weighted limits in the near-full range in its fixed Lean declarations.",
+      "motivation": "Desai asks when the parity correction in the probability that two marked points share a cycle of the product of two independent uniform cycles begins to vanish. The comparison with the unweighted overlap kernel identifies the square root of the ground set size as the scale for the cycle length deficit.",
+      "statement": "Choose two independent uniform $k$-cycles in $S_n$, let $A,B$ be their supports, and set $M=|A\\cap B|$. The overlap has probability\n$$\n\\Pr(M=m)=\\frac{\\binom{k}{m}\\binom{n-k}{k-m}}{\\binom{n}{k}}\n\\qquad (0\\le m\\le k).\n$$\nWriting $a=k-m$, define for $m\\ge2$\n$$\nC(k,m)=m(m-1)+\\frac{2a(a-1)(m-1)}{m+1}\n                 +\\frac{2a(m+k)(m-1)}{m}.\n$$\nThe scaled parity correction from Proposition 17.2 is\n$$\nT(n,k)=n(n-1)\\operatorname{Osc}_k(n)\n      =\\sum_{m=2}^{k}\\Pr(M=m)(-1)^m\\frac{C(k,m)}{(m-1)(m+2)}.\n$$\n\nIn the near-full range, does $T(n,k)$ have the same threshold as the unweighted overlap kernel $\\kappa(1)=\\mathbb E[(-1)^M]$ in the following sense? For every integer sequence $k=k(n)$ with $2\\le k(n)\\le n\\le 2k(n)$ eventually, set $c(n)=n-k(n)$. As $n\\to\\infty$, do both statements hold?\n\n1. For each finite real $\\lambda\\ge0$, if $c(n)^2/n\\to\\lambda$, then $(-1)^nT(n,k(n))\\to e^{-2\\lambda}$.\n2. If $c(n)^2/n\\to+\\infty$, then $T(n,k(n))\\to0$.",
+      "title": "Parity threshold for products of two near-full cycles (Desai, Question 17.4)"
+    },
+    "zh": {
+      "contribution": "本题固定近满长区间和加权重叠平均。轮换长度亏量的平方除以底集大小若有有限极限，题目要求去掉由底集大小的奇偶性决定的符号后，所得量趋于以该极限的负两倍为指数的自然指数值。该比值若趋于正无穷，题目要求缩放后的加权平均趋于零。",
+      "credit": "Aryan Desai 在《Separation Probabilities for Products of Two Random Cycles》中提出问题 17.4，导出了加权修正项，求出了未加权重叠核的临界极限，并计算了轮换长度比底集大小少一的情形。The Omega Institute 的 Trureturing 在固定的 Lean 声明中证明了近满长区间里的两个加权极限。",
+      "motivation": "Desai 研究两个独立均匀轮换的乘积中两标记点同属一个轮换的概率，并询问其中的奇偶修正项在什么尺度上开始消失。与未加权重叠核比较时，临界尺度是底集大小的平方根。",
+      "statement": "在 $S_n$ 中独立均匀选取两个 $k$-轮换，记其支集为 $A,B$，令 $M=|A\\cap B|$。交集大小的分布为\n$$\n\\Pr(M=m)=\\frac{\\binom{k}{m}\\binom{n-k}{k-m}}{\\binom{n}{k}}\n\\qquad (0\\le m\\le k).\n$$\n记 $a=k-m$，对 $m\\ge2$ 定义\n$$\nC(k,m)=m(m-1)+\\frac{2a(a-1)(m-1)}{m+1}\n                 +\\frac{2a(m+k)(m-1)}{m}.\n$$\n命题 17.2 中缩放后的奇偶修正项为\n$$\nT(n,k)=n(n-1)\\operatorname{Osc}_k(n)\n      =\\sum_{m=2}^{k}\\Pr(M=m)(-1)^m\\frac{C(k,m)}{(m-1)(m+2)}.\n$$\n\n在近满长区间内，$T(n,k)$ 是否在如下意义下与未加权的重叠核 $\\kappa(1)=\\mathbb E[(-1)^M]$ 具有相同阈值？任取整数序列 $k=k(n)$，使得对充分大的 $n$ 有 $2\\le k(n)\\le n\\le2k(n)$，并令 $c(n)=n-k(n)$。当 $n\\to\\infty$ 时，以下两条是否均成立？\n\n1. 对每个有限实数 $\\lambda\\ge0$，若 $c(n)^2/n\\to\\lambda$，则 $(-1)^nT(n,k(n))\\to e^{-2\\lambda}$。\n2. 若 $c(n)^2/n\\to+\\infty$，则 $T(n,k(n))\\to0$。",
+      "title": "两个近满长轮换乘积的奇偶阈值（Desai 问题 17.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-123321-D9F3-DesaiNearFullTwoCycleOscillation",
+  "review_scope": {
+    "boundary_cases": "Overlap sizes zero and one contribute zero. Full cycles give the sign of the ground set size times its ratio to the ground set size plus two. The midpoint remains in the diverging-scale range.",
+    "correspondence": {
+      "conclusion": "The first implication gives the sign-normalized exponential profile at each finite nonnegative limit of the deficit scale. The second gives decay of the scaled oscillation when that scale diverges to positive infinity.",
+      "correspondence": "The bounded sum represents the expectation over the hypergeometric law. Its parity sign and rational coefficient follow Proposition 17.2. Natural subtraction agrees with the cycle deficit and the coefficient deficit wherever the bounds apply.",
+      "definitions": "Lemma 12.1 supplies the hypergeometric overlap law. Proposition 17.2 supplies the weighted signed expectation and its cutoff. Multiplying the oscillation by the ground set size times its predecessor gives the scale of the full cycle endpoint.",
+      "hypotheses": "The target ranges over natural number sequences of common cycle lengths. Eventually the length is at least two and at most the ground set size, and the ground set size is at most twice the common length.",
+      "reviewer": "site-review-Pnul1R_SuNVdVyFPqOlYIWFK0F2L_Fky6UiEi30NeAU",
+      "scope": "The two implications give the registered near-full interpretation of the external question, including full cycles and the midpoint. Desai supplies the question and comparison results, and the registered Trureturing declarations supply both weighted limits in this range.",
+      "source_statement": "Aryan Desai asks in Question 17.4 whether the oscillation has the same threshold as the overlap kernel at one. Theorem 1.10 and Remark 1.11 give the comparison scale and the range through the midpoint."
+    },
+    "dependencies": "Lemma 12.1 and Theorem 1.9 specify the finite law and the conditional count. Definition 17.1 and Proposition 17.2 specify the comparison kernel and the oscillation. Theorem 1.10 and Remark 1.11 locate the threshold.",
+    "domains": "The ground set size, cycle lengths and summation indices are natural numbers. The two statistics and limits take real values, and the filters express passage to infinity and real convergence.",
+    "nonvacuity": "The full-cycle sequence realizes the finite limit zero. A deficit of order the square root of the ground set size realizes positive finite limits, and taking the length to be the ceiling of half the ground set size realizes divergence.",
+    "preparer": "site-publication-50f6994158c499fee55cd516e67007be186233ae",
+    "reviewer": "site-review-Pnul1R_SuNVdVyFPqOlYIWFK0F2L_Fky6UiEi30NeAU",
+    "source_sha256": "3eebfc1d018560eeab42a4d088388502216c1e969ab4423837c463fa33ce0ee7",
+    "target_digest": "f810951ce22186e13f9db49511ffc221b5bf5160c4c142a082700d40b8bfc85d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aryan Desai"
+    ],
+    "locator": "arXiv:2612.04448v1, §17, Question 17.4 (printed and PDF p. 34), in the near-full range of Remark 1.11 (p. 7). The weighted quantity is from Proposition 17.2 (p. 33).",
+    "path": "README.md",
+    "prior_credit": "Desai posed Question 17.4, proved the critical-window limit of the unweighted kernel in Theorem 1.10, and gave exact formulas at k = n − 1 in Theorem 17.3. TrureTuring (The Omega Institute) registered and proved the two limits in this near-full formulation in DesaiOscillationThreshold.critical_limit and DesaiOscillationThreshold.supercritical_limit.",
+    "revision": "50f6994158c499fee55cd516e67007be186233ae",
+    "sha256": "3eebfc1d018560eeab42a4d088388502216c1e969ab4423837c463fa33ce0ee7"
+  },
+  "source_digest": "3eebfc1d018560eeab42a4d088388502216c1e969ab4423837c463fa33ce0ee7",
+  "sources": {
+    "README.md": {
+      "sha256": "3eebfc1d018560eeab42a4d088388502216c1e969ab4423837c463fa33ce0ee7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.Data.Nat.Choose.Basic\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- The hypergeometric probability that the two supports overlap in exactly `m` points. -/\nnoncomputable def desaiOverlapProbability (n k m : ℕ) : ℝ :=\n  (Nat.choose k m : ℝ) * (Nat.choose (n - k) (k - m) : ℝ) / (Nat.choose n k : ℝ)\n\n/-- The coefficient of `P₂(m)` in Desai's expression for the conditional count. -/\nnoncomputable def desaiParityCoefficient (k m : ℕ) : ℝ :=\n  let x : ℝ := m\n  let a : ℝ := (k - m : ℕ)\n  x * (x - 1) + 2 * a * (a - 1) * (x - 1) / (x + 1) +\n    2 * a * (x + (k : ℝ)) * (x - 1) / x\n\n/-- The signed overlap expectation in Proposition 17.2, scaled by `n(n - 1)`. -/\nnoncomputable def desaiScaledOscillation (n k : ℕ) : ℝ :=\n  ∑ m ∈ Finset.range (k + 1),\n    if 2 ≤ m then\n      desaiOverlapProbability n k m * (-1 : ℝ) ^ m *\n        (desaiParityCoefficient k m / (((m : ℝ) - 1) * ((m : ℝ) + 2)))\n    else 0\n\n/-- The squared deficit divided by the size of the ground set. -/\nnoncomputable def desaiDeficitScale (n k : ℕ) : ℝ :=\n  ((n - k : ℕ) : ℝ) ^ 2 / (n : ℝ)\n\n/-- The near-full formulation of Desai's Question 17.4, with both limiting regimes. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ → ℕ,\n    (∀ᶠ n in atTop, 2 ≤ k n ∧ k n ≤ n ∧ n ≤ 2 * k n) →\n    (∀ lambda : ℝ, 0 ≤ lambda →\n      Tendsto (fun n => desaiDeficitScale n (k n)) atTop (𝓝 lambda) →\n      Tendsto (fun n => (-1 : ℝ) ^ n * desaiScaledOscillation n (k n))\n        atTop (𝓝 (Real.exp (-2 * lambda)))) ∧\n    (Tendsto (fun n => desaiDeficitScale n (k n)) atTop atTop →\n      Tendsto (fun n => desaiScaledOscillation n (k n)) atTop (𝓝 0))\n",
+    "state": "preparing",
+    "target_digest": "f810951ce22186e13f9db49511ffc221b5bf5160c4c142a082700d40b8bfc85d"
+  },
+  "target_id": "proposition"
+}
